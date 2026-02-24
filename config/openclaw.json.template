@@ -1,0 +1,52 @@
+{
+  // ╔══════════════════════════════════════════════════════════════╗
+  // ║  OpenClaw Configuration for YouTube Summarizer Bot          ║
+  // ║  Copy this to: ~/.openclaw/openclaw.json                    ║
+  // ║  Replace all placeholder values with your actual keys       ║
+  // ╚══════════════════════════════════════════════════════════════╝
+
+  // ── LLM Provider ──────────────────────────────────────────────
+  "env": {
+    "ANTHROPIC_API_KEY": "sk-ant-YOUR_API_KEY_HERE"
+  },
+
+  // ── Agent Model Settings ──────────────────────────────────────
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "anthropic/claude-sonnet-4-20250514"
+      }
+    }
+  },
+
+  // ── Telegram Channel ──────────────────────────────────────────
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "botToken": "YOUR_TELEGRAM_BOT_TOKEN_HERE",
+      "dmPolicy": "allowlist",
+      "allowFrom": [
+        // Add your numeric Telegram user ID here
+        // Get it by messaging @userinfobot on Telegram
+        // Example: 123456789
+      ],
+      "groupPolicy": "disabled",
+      "streamMode": "partial"
+    }
+  },
+
+  // ── Skills ────────────────────────────────────────────────────
+  "skills": {
+    "load": {
+      "extraDirs": [
+        "/Users/zopdev/magic/youtube-summarizer-bot/skills"
+      ],
+      "watch": true
+    },
+    "entries": {
+      "youtube-summarizer": {
+        "enabled": true
+      }
+    }
+  }
+}

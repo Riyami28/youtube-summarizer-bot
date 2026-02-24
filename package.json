@@ -1,0 +1,18 @@
+{
+  "name": "youtube-summarizer-bot",
+  "version": "1.0.0",
+  "description": "OpenClaw skill for YouTube video summarization and Q&A via Telegram",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test:transcript": "node skills/youtube-summarizer/scripts/fetch-transcript.mjs --test",
+    "cache:clear": "node skills/youtube-summarizer/scripts/cache-manager.mjs --clear",
+    "cache:stats": "node skills/youtube-summarizer/scripts/cache-manager.mjs --stats"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@danielxceron/youtube-transcript": "^1.2.6"
+  }
+}
