@@ -2,7 +2,7 @@
 
 > **A smart Telegram bot that turns any YouTube video into structured summaries, answers your questions, and speaks Hindi too!**
 
-Built with [OpenClaw](https://github.com/openclaw/openclaw) + [Claude AI](https://anthropic.com) + Telegram
+Built with [OpenClaw](https://github.com/openclaw/openclaw) + [Google Gemini](https://aistudio.google.com/) + Telegram
 
 ---
 
@@ -105,7 +105,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed design decisions a
 
 - **Node.js 22+** — [Download](https://nodejs.org/)
 - **Telegram account** — [telegram.org](https://telegram.org)
-- **Anthropic API key** — [console.anthropic.com](https://console.anthropic.com/)
+- **LLM API key** — [Google Gemini (free)](https://aistudio.google.com/apikey) or [Anthropic](https://console.anthropic.com/) or [OpenAI](https://platform.openai.com/)
 
 ---
 
@@ -127,7 +127,7 @@ openclaw onboard --install-daemon
 ```
 
 During onboarding:
-- Select **Anthropic** as LLM provider
+- Select your LLM provider (Google Gemini recommended — free tier)
 - Enter your API key
 - Select **Telegram** as channel
 
@@ -163,7 +163,7 @@ cp config/openclaw.json.template ~/.openclaw/openclaw.json
 ```
 
 Edit `~/.openclaw/openclaw.json` and replace:
-- `sk-ant-YOUR_API_KEY_HERE` with your Anthropic API key
+- `YOUR_GEMINI_API_KEY_HERE` with your Gemini API key (or Anthropic/OpenAI key)
 - `YOUR_TELEGRAM_BOT_TOKEN_HERE` with the token from BotFather
 - Add your numeric Telegram user ID to the `allowFrom` array
 - Update the `extraDirs` path if your project is in a different location
@@ -232,7 +232,7 @@ youtube-summarizer-bot/
 | Decision | Why |
 |----------|-----|
 | **OpenClaw skill** over standalone bot | Zero boilerplate — OpenClaw handles Telegram, LLM routing, sessions |
-| **Claude Sonnet** over Opus | 15x cheaper, quality sufficient for summarization |
+| **Gemini Flash** as default | Free tier, fast, quality sufficient for summarization |
 | **File-based cache** over database | Simple, survives restarts, no external dependency |
 | **Shell script helper** over inline | npm packages need pre-installation; JSON stdout is OpenClaw standard |
 | **Hindi inline** in same skill | Avoids context loss from skill-switching |
@@ -283,7 +283,7 @@ Default TTL: 24 hours. Expired entries are refreshed on next request.
 ## Tech Stack
 
 - **[OpenClaw](https://github.com/openclaw/openclaw)** — Open-source AI agent framework
-- **[Claude](https://anthropic.com)** — LLM for summarization, Q&A, and translation
+- **[Google Gemini](https://aistudio.google.com/)** / **[Claude](https://anthropic.com)** — LLM for summarization, Q&A, and translation
 - **[youtube-transcript](https://www.npmjs.com/package/youtube-transcript)** — YouTube transcript fetching
 - **Telegram Bot API** — Messaging interface (via OpenClaw)
 

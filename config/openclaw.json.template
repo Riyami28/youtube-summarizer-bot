@@ -6,15 +6,17 @@
   // ╚══════════════════════════════════════════════════════════════╝
 
   // ── LLM Provider ──────────────────────────────────────────────
+  // Supports: Anthropic, Google Gemini, OpenAI, Groq, Ollama
+  // Example below uses Google Gemini (free tier available)
   "env": {
-    "ANTHROPIC_API_KEY": "sk-ant-YOUR_API_KEY_HERE"
+    "GEMINI_API_KEY": "YOUR_GEMINI_API_KEY_HERE"
   },
 
   // ── Agent Model Settings ──────────────────────────────────────
   "agents": {
     "defaults": {
       "model": {
-        "primary": "anthropic/claude-sonnet-4-20250514"
+        "primary": "google/gemini-2.0-flash"
       }
     }
   },
@@ -24,12 +26,7 @@
     "telegram": {
       "enabled": true,
       "botToken": "YOUR_TELEGRAM_BOT_TOKEN_HERE",
-      "dmPolicy": "allowlist",
-      "allowFrom": [
-        // Add your numeric Telegram user ID here
-        // Get it by messaging @userinfobot on Telegram
-        // Example: 123456789
-      ],
+      "dmPolicy": "open",
       "groupPolicy": "disabled",
       "streamMode": "partial"
     }
@@ -39,7 +36,7 @@
   "skills": {
     "load": {
       "extraDirs": [
-        "/Users/zopdev/magic/youtube-summarizer-bot/skills"
+        "/path/to/youtube-summarizer-bot/skills"
       ],
       "watch": true
     },
